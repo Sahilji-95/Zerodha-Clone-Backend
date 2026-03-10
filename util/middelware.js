@@ -2,18 +2,19 @@ const { usersModel } = require("../Schemas/UsersSchema");
 require("dotenv").config();
 const jwt = require("jsonwebtoken");
 
-module.exports.userVerification = (req, res) => {
+module.exports.userVerification = (req, res, next) => {
   const token = req.cookies.token;
+
   if (!token) {
-    return res.json({ status: false });
+    return res.status(401).json({ message: "Not authenticated" });
   }
-  jwt.verify(token, process.env.TOKEN_KEY, async (err, data) => {
-    if (err) {
-      return res.json({ status: false });
-    } else {
-      const user = await usersModel.findById(data.id);
-      if (user) return res.json({ status: true, user: user.firstName });
-      else return res.json({ status: false });
-    }
-  });
+
+  try {
+    const decoded = jwt.verify(token, process.env.TOKEN_KEY);
+
+    req.userId = decoded.id;
+    next();
+  } catch (err) {
+    return res.status(401).json({ message: "Invalid token" });
+  }
 };

@@ -50,3 +50,23 @@ module.exports.Login = async (req, res) => {
     success: true,
   });
 };
+
+module.exports.EditProfile = async (req, res) => {
+  const { firstName, lastName, email } = req.body;
+
+  const user = await usersModel.findByIdAndUpdate(
+    req.userId,
+    {
+      firstName,
+      lastName,
+      email,
+    },
+    { new: true },
+  );
+
+  res.status(200).json({
+    message: "Profile updated successfully",
+    success: true,
+    user,
+  });
+};
