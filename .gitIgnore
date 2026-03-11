@@ -10,6 +10,17 @@
 # production
 /build
 
+.env
+.env.example
+.env.local
+.env.development
+.env.production
+.env.test
+.env.local.example
+.env.development.example
+.env.production.example
+.env.test.example
+
 # misc
 .DS_Store
 .env.local
